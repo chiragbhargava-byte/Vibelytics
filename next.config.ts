@@ -2,6 +2,8 @@ import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Hide the Next.js development badge in the bottom-left corner.
+  devIndicators: false,
   eslint: {
     ignoreDuringBuilds: true,
   },
