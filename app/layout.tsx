@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Analytics } from '@vercel/analytics/next';
 import { Commissioner, Red_Hat_Display, Spline_Sans_Mono } from 'next/font/google';
 import './globals.css';
 
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         className="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container"
       >
         {children}
+        <Analytics />
       </body>
     </html>
   );
