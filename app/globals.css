@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #BAFFC1;
+  --color-on-primary: #003916;
+  --color-primary-container: #8CE69B;
+  --color-on-primary-container: #003916;
+  --color-secondary: #ABD0AC;
+  --color-on-secondary: #17371E;
+  --color-secondary-container: #2E4E33;
+  --color-on-secondary-container: #DDE4DD;
+  --color-tertiary: #FFEBE3;
+  --color-on-tertiary: #4A2717;
+  --color-error: #FFB4AB;
+  --color-on-error: #690005;
+  --color-error-container: #93000A;
+  --color-on-error-container: #FFDAD6;
+  --color-warning: #FFD599;
+  --color-on-warning: #3B2400;
+  --color-success: #8CE69B;
+  --color-on-success: #003916;
+  --color-background: #0E1511;
+  --color-on-background: #DDE4DD;
+  --color-surface: #0E1511;
+  --color-surface-dim: #09100C;
+  --color-surface-bright: #333B36;
+  --color-surface-container-lowest: #09100C;
+  --color-surface-container-low: #161D19;
+  --color-surface-container: #1A211D;
+  --color-surface-container-high: #242C27;
+  --color-surface-container-highest: #2F3632;
+  --color-on-surface: #DDE4DD;
+  --color-on-surface-variant: #BFCABC;
+  --color-outline: #899487;
+  --color-outline-variant: #3F493F;
+  --color-inverse-surface: #DDE4DD;
+  --color-inverse-on-surface: #161D19;
+
+  --font-display: var(--font-red-hat-display), sans-serif;
+  --font-headline: var(--font-red-hat-display), sans-serif;
+  --font-title: var(--font-commissioner), sans-serif;
+  --font-body: var(--font-commissioner), sans-serif;
+  --font-label: var(--font-spline-sans-mono), monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 32px;
+}
+
+@layer utilities {
+  .text-display-lg {
+    font-size: 56px;
+    line-height: 62px;
+    letter-spacing: -1.2px;
+    font-weight: 600;
+  }
+  .text-display-lg-mobile {
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.6px;
+    font-weight: 600;
+  }
+  .text-headline-lg {
+    font-size: 36px;
+    line-height: 42px;
+    letter-spacing: -0.7px;
+    font-weight: 600;
+  }
+  .text-headline-lg-mobile {
+    font-size: 26px;
+    line-height: 32px;
+    letter-spacing: -0.4px;
+    font-weight: 600;
+  }
+  .text-headline-md {
+    font-size: 24px;
+    line-height: 30px;
+    letter-spacing: -0.3px;
+    font-weight: 600;
+  }
+  .text-title-lg {
+    font-size: 20px;
+    line-height: 26px;
+    letter-spacing: -0.2px;
+    font-weight: 600;
+  }
+  .text-title-md {
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: 0px;
+    font-weight: 600;
+  }
+  .text-body-lg {
+    font-size: 18px;
+    line-height: 28px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-md {
+    font-size: 15px;
+    line-height: 24px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-body-sm {
+    font-size: 13px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    font-weight: 400;
+  }
+  .text-label-lg {
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.6px;
+    font-weight: 500;
+  }
+  .text-label-md {
+    font-size: 11px;
+    line-height: 16px;
+    letter-spacing: 0.8px;
+    font-weight: 500;
+  }
+  .text-label-sm {
+    font-size: 10px;
+    line-height: 14px;
+    letter-spacing: 1px;
+    font-weight: 500;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 520ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.animate-enter-delay-1 {
+  animation: fadeSlideUp 520ms cubic-bezier(0.2, 0, 0, 1) 90ms both;
+}
+
+@keyframes sweepGlow {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+.sweep-highlight {
+  animation: sweepGlow 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter,
+  .animate-enter-delay-1,
+  .sweep-highlight {
+    animation: none !important;
+  }
+}
