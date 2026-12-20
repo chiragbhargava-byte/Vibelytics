@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibelytics — Issue Detail &amp; Remediation</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4e41c3aea4c2a1dc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#BAFFC1',
+        'on-primary': '#003916',
+        'primary-container': '#8CE69B',
+        'on-primary-container': '#003916',
+        'secondary': '#ABD0AC',
+        'on-secondary': '#17371E',
+        'secondary-container': '#2E4E33',
+        'on-secondary-container': '#DDE4DD',
+        'tertiary': '#FFEBE3',
+        'on-tertiary': '#4A2717',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'warning': '#FFD599',
+        'on-warning': '#3B2400',
+        'success': '#8CE69B',
+        'on-success': '#003916',
+        'background': '#0E1511',
+        'on-background': '#DDE4DD',
+        'surface': '#0E1511',
+        'surface-dim': '#09100C',
+        'surface-bright': '#333B36',
+        'surface-container-lowest': '#09100C',
+        'surface-container-low': '#161D19',
+        'surface-container': '#1A211D',
+        'surface-container-high': '#242C27',
+        'surface-container-highest': '#2F3632',
+        'on-surface': '#DDE4DD',
+        'on-surface-variant': '#BFCABC',
+        'outline': '#899487',
+        'outline-variant': '#3F493F',
+        'inverse-surface': '#DDE4DD',
+        'inverse-on-surface': '#161D19',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '320ms',
+        'scan-sweep': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'scan-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'scan-sweep': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Red+Hat+Display:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Header Shell -->
+    <header class="sticky top-0 z-40 bg-surface/95 border-b border-outline-variant">
+      <div class="max-w-5xl mx-auto px-gutter-md sm:px-gutter-lg md:px-page-margin h-16 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md md:gap-gutter-lg">
+          <a href="../landing-scanner/VibelyticsLanding.html" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+            <span class="w-2.5 h-2.5 rounded-sm bg-primary-container transition-transform duration-state-change group-hover:scale-125"></span>
+            <span class="font-headline text-title-lg text-on-surface tracking-tight">vibelytics</span>
+          </a>
+          <a href="../audit-results/VibelyticsAuditResults.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-variant hover:text-primary uppercase transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+            <span><span class="hidden sm:inline">Back to </span>Report</span>
+          </a>
+        </div>
+
+        <a href="../landing-scanner/VibelyticsLanding.html#scanner" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center shrink-0 px-gutter-md py-2 rounded bg-surface-container-low border border-outline-variant text-on-surface font-label uppercase transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <span data-design-text-token="label-md" class="font-label text-label-md">New Scan</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 py-10 md:py-14">
+      <div class="max-w-5xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+
+        <!-- Issue Title & Tags -->
+        <section class="flex flex-col gap-gutter-md pb-gutter-lg border-b border-outline-variant">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span id="status-pill" class="px-gutter-sm py-1 rounded-sm bg-error-container text-on-error-container font-label text-label-md uppercase">Critical</span>
+              <span class="px-gutter-sm py-1 rounded-sm bg-surface-container border border-outline-variant font-label text-label-md text-on-surface-variant uppercase">Security</span>
+              <span class="font-label text-label-md text-outline uppercase">CWE-798</span>
+            </div>
+
+            <span id="retest-status" class="font-label text-label-md text-outline uppercase">Last checked 11s ago</span>
+          </div>
+
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+            Service role key exposed in client-side bundle
+          </h1>
+        </section>
+
+        <!-- 2-Column Metadata Bar (Confidence & Location) -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 rounded-md bg-surface-container-low border border-outline-variant overflow-hidden">
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs border-b sm:border-b-0 sm:border-r border-outline-variant">
+            <span class="font-label text-label-md text-outline uppercase">Confidence</span>
+            <span class="font-headline text-headline-md text-primary tabular-nums">98%</span>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-outline uppercase">Location</span>
+            <span class="font-label text-body-md text-on-surface break-all">src/components/AdminPanel.tsx:L14-L19</span>
+          </div>
+        </section>
+
+        <!-- Summary & Impact -->
+        <section class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-outline uppercase">Summary</span>
+            <p class="font-body text-body-lg text-on-surface text-pretty">
+              <span class="font-label text-primary">NEXT_PUBLIC_SUPABASE_SERVICE_ROLE</span> is referenced inside a client component, bypassing Row-Level Security.
+            </p>
+          </div>
+
+          <div class="p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-outline uppercase">Impact</span>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">
+              Any visitor can extract the admin key from the browser bundle and read, edit, or delete all database tables.
+            </p>
+          </div>
+        </section>
+
+        <!-- Evidence Code Block -->
+        <section class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-outline uppercase">Evidence</span>
+          <div class="p-gutter-lg rounded-md bg-surface-container-lowest border border-outline-variant font-label text-body-sm overflow-x-auto leading-relaxed">
+            <div class="text-outline">14   const supabase = createClient(</div>
+            <div class="text-on-surface-variant">15     process.env.NEXT_PUBLIC_SUPABASE_URL!,</div>
+            <div class="text-error">16     process.env.NEXT_PUBLIC_SUPABASE_SERVICE_ROLE!</div>
+            <div class="text-outline">17   );</div>
+          </div>
+        </section>
+
+        <!-- Remediation + Suggested Patch / AI Prompt -->
+        <section class="flex flex-col gap-gutter-md pt-gutter-md border-t border-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-primary uppercase">Remediation</span>
+            <p class="font-body text-body-md text-on-surface text-pretty">
+              Move privileged database mutations to a server-only Next.js Route Handler or FastAPI endpoint using a private environment variable without the <span class="font-label text-on-surface-variant">NEXT_PUBLIC_</span> prefix.
+            </p>
+          </div>
+
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="rounded-md bg-surface-container-low border border-outline-variant overflow-hidden">
+            <div class="px-gutter-lg py-gutter-md border-b border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+              <div role="tablist" aria-label="Remediation format" class="inline-flex gap-gutter-lg">
+                <button role="tab" id="tab-patch" aria-selected="true" aria-controls="panel-patch" tabindex="0" type="button" onclick="switchRemTab(&#39;patch&#39;)" class="pb-gutter-xs border-b-2 border-primary text-primary font-label uppercase transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Suggested Patch</span>
+                </button>
+                <button role="tab" id="tab-prompt" aria-selected="false" aria-controls="panel-prompt" tabindex="-1" type="button" onclick="switchRemTab(&#39;prompt&#39;)" class="pb-gutter-xs border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label uppercase transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">AI Editor Prompt</span>
+                </button>
+              </div>
+
+              <button type="button" id="copy-action-btn" onclick="copyRemediation()" class="font-label text-label-md text-primary hover:text-on-surface uppercase transition-colors duration-state-change">
+                Copy Patch
+              </button>
+            </div>
+
+            <div id="panel-patch" role="tabpanel" aria-labelledby="tab-patch" class="p-gutter-lg bg-surface-container-lowest font-label text-body-sm overflow-x-auto leading-relaxed">
+              <div class="text-outline">// src/app/api/admin/route.ts (server-only)</div>
+              <div class="text-primary">+ import { createClient } from &#39;@supabase/supabase-js&#39;;</div>
+              <div class="text-primary">+ const supabase = createClient(</div>
+              <div class="text-primary">+   process.env.SUPABASE_URL!,</div>
+              <div class="text-primary">+   process.env.SUPABASE_SERVICE_ROLE_KEY!</div>
+              <div class="text-primary">+ );</div>
+            </div>
+
+            <div id="panel-prompt" role="tabpanel" aria-labelledby="tab-prompt" hidden class="p-gutter-lg bg-surface-container-lowest">
+              <p class="font-body text-body-md text-on-surface-variant leading-relaxed">
+                &#34;Remove NEXT_PUBLIC_SUPABASE_SERVICE_ROLE from src/components/AdminPanel.tsx. Create a server-only route at src/app/api/admin/route.ts using SUPABASE_SERVICE_ROLE_KEY and call it via fetch from the client component.&#34;
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Key Actions Footer Bar -->
+        <section class="p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" id="retest-btn" onclick="retestFile()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface font-label uppercase transition-colors duration-state-change hover:border-primary hover:text-primary">
+              <span id="retest-label" data-design-text-token="label-md" class="font-label text-label-md">Re-test File</span>
+            </button>
+
+            <button type="button" id="ignore-btn" onclick="toggleIgnore()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-md py-2.5 rounded bg-surface-container border border-outline-variant text-on-surface-variant font-label uppercase transition-colors duration-state-change hover:border-outline hover:text-on-surface">
+              <span id="ignore-label" data-design-text-token="label-md" class="font-label text-label-md">Ignore Risk</span>
+            </button>
+          </div>
+
+          <button type="button" id="resolve-btn" onclick="toggleResolve()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded bg-primary-container text-on-primary-container font-label uppercase tracking-wider transition-colors duration-state-change hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span id="resolve-label" data-design-text-token="label-md" class="font-label text-label-md">Mark as Fixed</span>
+          </button>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    let remTab = 'patch';
+    let isFixed = false;
+    let isIgnored = false;
+
+    function switchRemTab(tab) {
+      remTab = tab;
+      const patchTab = document.getElementById('tab-patch');
+      const promptTab = document.getElementById('tab-prompt');
+      const patchPanel = document.getElementById('panel-patch');
+      const promptPanel = document.getElementById('panel-prompt');
+      const copyBtn = document.getElementById('copy-action-btn');
+
+      if (tab === 'patch') {
+        patchTab.setAttribute('aria-selected', 'true');
+        patchTab.className = 'pb-gutter-xs border-b-2 border-primary text-primary font-label uppercase transition-colors duration-state-change';
+        promptTab.setAttribute('aria-selected', 'false');
+        promptTab.className = 'pb-gutter-xs border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label uppercase transition-colors duration-state-change';
+        patchPanel.hidden = false;
+        promptPanel.hidden = true;
+        copyBtn.textContent = 'Copy Patch';
+      } else {
+        promptTab.setAttribute('aria-selected', 'true');
+        promptTab.className = 'pb-gutter-xs border-b-2 border-primary text-primary font-label uppercase transition-colors duration-state-change';
+        patchTab.setAttribute('aria-selected', 'false');
+        patchTab.className = 'pb-gutter-xs border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label uppercase transition-colors duration-state-change';
+        promptPanel.hidden = false;
+        patchPanel.hidden = true;
+        copyBtn.textContent = 'Copy Prompt';
+      }
+    }
+
+    function copyRemediation() {
+      const btn = document.getElementById('copy-action-btn');
+      const prev = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    }
+
+    function retestFile() {
+      const status = document.getElementById('retest-status');
+      const label = document.getElementById('retest-label');
+      label.textContent = 'Testing...';
+      status.textContent = 'Scanning AdminPanel.tsx...';
+      setTimeout(() => {
+        label.textContent = 'Re-test File';
+        status.textContent = 'Re-tested just now';
+      }, 900);
+    }
+
+    function toggleResolve() {
+      isFixed = !isFixed;
+      isIgnored = false;
+      const pill = document.getElementById('status-pill');
+      const label = document.getElementById('resolve-label');
+      document.getElementById('ignore-label').textContent = 'Ignore Risk';
+      if (isFixed) {
+        pill.textContent = 'Fixed';
+        pill.className = 'px-gutter-sm py-1 rounded-sm bg-primary-container text-on-primary-container font-label text-label-md uppercase';
+        label.textContent = 'Fixed';
+      } else {
+        pill.textContent = 'Critical';
+        pill.className = 'px-gutter-sm py-1 rounded-sm bg-error-container text-on-error-container font-label text-label-md uppercase';
+        label.textContent = 'Mark as Fixed';
+      }
+    }
+
+    function toggleIgnore() {
+      isIgnored = !isIgnored;
+      isFixed = false;
+      const pill = document.getElementById('status-pill');
+      const label = document.getElementById('ignore-label');
+      document.getElementById('resolve-label').textContent = 'Mark as Fixed';
+      if (isIgnored) {
+        pill.textContent = 'Ignored';
+        pill.className = 'px-gutter-sm py-1 rounded-sm bg-surface-container border border-outline-variant text-outline font-label text-label-md uppercase';
+        label.textContent = 'Ignored';
+      } else {
+        pill.textContent = 'Critical';
+        pill.className = 'px-gutter-sm py-1 rounded-sm bg-error-container text-on-error-container font-label text-label-md uppercase';
+        label.textContent = 'Ignore Risk';
+      }
+    }
+  </script>
+
+
+</body></html>

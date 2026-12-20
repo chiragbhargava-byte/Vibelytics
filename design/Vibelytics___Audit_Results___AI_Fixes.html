@@ -1,0 +1,531 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibelytics — Audit Results &amp; AI Fixes</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="4e41c3aea4c2a1dc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#BAFFC1',
+        'on-primary': '#003916',
+        'primary-container': '#8CE69B',
+        'on-primary-container': '#003916',
+        'secondary': '#ABD0AC',
+        'on-secondary': '#17371E',
+        'secondary-container': '#2E4E33',
+        'on-secondary-container': '#DDE4DD',
+        'tertiary': '#FFEBE3',
+        'on-tertiary': '#4A2717',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'warning': '#FFD599',
+        'on-warning': '#3B2400',
+        'success': '#8CE69B',
+        'on-success': '#003916',
+        'background': '#0E1511',
+        'on-background': '#DDE4DD',
+        'surface': '#0E1511',
+        'surface-dim': '#09100C',
+        'surface-bright': '#333B36',
+        'surface-container-lowest': '#09100C',
+        'surface-container-low': '#161D19',
+        'surface-container': '#1A211D',
+        'surface-container-high': '#242C27',
+        'surface-container-highest': '#2F3632',
+        'on-surface': '#DDE4DD',
+        'on-surface-variant': '#BFCABC',
+        'outline': '#899487',
+        'outline-variant': '#3F493F',
+        'inverse-surface': '#DDE4DD',
+        'inverse-on-surface': '#161D19',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Spline Sans Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.7px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.6px', fontWeight: '500' }],
+        'label-md': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+        'label-sm': ['10px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '320ms',
+        'scan-sweep': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'scan-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'scan-sweep': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Red+Hat+Display:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 320ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-fade { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Header Shell -->
+    <header class="sticky top-0 z-40 bg-surface/95 border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-gutter-lg md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <a href="../landing-scanner/VibelyticsLanding.html" class="inline-flex items-center gap-gutter-sm group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded">
+          <span class="w-2.5 h-2.5 rounded-sm bg-primary-container transition-transform duration-state-change group-hover:scale-125"></span>
+          <span class="font-headline text-title-lg text-on-surface tracking-tight">vibelytics</span>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-gutter-md px-gutter-md py-1.5 rounded bg-surface-container-low border border-outline-variant">
+          <span class="font-label text-label-md text-primary">shop-vibe.vercel.app</span>
+          <span class="font-label text-label-sm text-outline">+</span>
+          <span class="font-label text-label-md text-on-surface-variant">alex-dev/shop-vibe</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <button type="button" id="export-report-btn" onclick="exportReportSummary()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center shrink-0 px-gutter-md py-2 rounded bg-surface-container-low border border-outline-variant text-on-surface font-label uppercase transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span id="export-report-label" data-design-text-token="label-md" class="font-label text-label-md">Export Report</span>
+          </button>
+
+          <a href="../landing-scanner/VibelyticsLanding.html#scanner" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center shrink-0 px-gutter-md py-2 rounded bg-surface-container-low border border-outline-variant text-on-surface font-label uppercase transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+            <span data-design-text-token="label-md" class="font-label text-label-md">New Scan</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-10 md:py-14">
+      <div class="max-w-6xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+
+        <!-- Overall Summary Header -->
+        <section class="animate-fade flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-outline-variant">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-primary uppercase">Audit Report // Full Stack</span>
+            <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance">
+              3 critical fixes before you launch
+            </h1>
+            <p class="font-body text-body-md text-on-surface-variant max-w-2xl text-pretty">
+              Your frontend looks solid, but AI left a public database key and two unprotected routes. Select any issue below to copy the plain-English fix.
+            </p>
+          </div>
+
+          <div class="flex items-baseline gap-gutter-md shrink-0 p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant">
+            <div class="flex flex-col">
+              <span class="font-label text-label-sm text-outline uppercase">Overall Score</span>
+              <span id="overall-score" class="font-headline text-headline-lg text-primary tabular-nums">74/100</span>
+            </div>
+            <div class="flex flex-col border-l border-outline-variant pl-gutter-md">
+              <span class="font-label text-label-sm text-outline uppercase">Fixed</span>
+              <span id="fixed-counter" class="font-headline text-title-lg text-on-surface tabular-nums">0 of 6</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5-Pillar Category Filter Strip -->
+        <section aria-label="Filter by audit category" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-sm">
+          <button type="button" onclick="filterCategory(&#39;all&#39;)" data-cat="all" class="cat-btn text-left p-gutter-md rounded-md bg-surface-container border border-primary transition-colors duration-state-change">
+            <span class="block font-label text-label-sm text-primary uppercase">All Checks</span>
+            <span class="block font-headline text-title-lg text-on-surface tabular-nums mt-1">6 Issues</span>
+          </button>
+          <button type="button" onclick="filterCategory(&#39;frontend&#39;)" data-cat="frontend" class="cat-btn text-left p-gutter-md rounded-md bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change">
+            <span class="block font-label text-label-sm text-outline uppercase">Frontend</span>
+            <span class="block font-headline text-title-lg text-primary tabular-nums mt-1">92/100</span>
+          </button>
+          <button type="button" onclick="filterCategory(&#39;backend&#39;)" data-cat="backend" class="cat-btn text-left p-gutter-md rounded-md bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change">
+            <span class="block font-label text-label-sm text-outline uppercase">Backend</span>
+            <span class="block font-headline text-title-lg text-warning tabular-nums mt-1">78/100</span>
+          </button>
+          <button type="button" onclick="filterCategory(&#39;database&#39;)" data-cat="database" class="cat-btn text-left p-gutter-md rounded-md bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change">
+            <span class="block font-label text-label-sm text-outline uppercase">Database</span>
+            <span class="block font-headline text-title-lg text-error tabular-nums mt-1">45/100</span>
+          </button>
+          <button type="button" onclick="filterCategory(&#39;security&#39;)" data-cat="security" class="cat-btn text-left p-gutter-md rounded-md bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change">
+            <span class="block font-label text-label-sm text-outline uppercase">Security</span>
+            <span class="block font-headline text-title-lg text-error tabular-nums mt-1">32/100</span>
+          </button>
+          <button type="button" onclick="filterCategory(&#39;seo&#39;)" data-cat="seo" class="cat-btn text-left p-gutter-md rounded-md bg-surface-container-low border border-outline-variant hover:border-primary transition-colors duration-state-change">
+            <span class="block font-label text-label-sm text-outline uppercase">SEO Rank</span>
+            <span class="block font-headline text-title-lg text-primary tabular-nums mt-1">88/100</span>
+          </button>
+        </section>
+
+        <!-- 2-Column Split: Issue List + Plain-English AI Fix -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+          <!-- Left Column: Issues List -->
+          <div id="issues-list" class="lg:col-span-5 flex flex-col gap-gutter-sm">
+            <!-- Populated by script -->
+          </div>
+
+          <!-- Right Column: Detailed Explanation & AI Fix -->
+          <div class="lg:col-span-7 lg:sticky lg:top-24">
+            <article class="rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden">
+              <!-- Issue Header -->
+              <header class="p-gutter-lg md:p-gutter-xl border-b border-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                  <span id="detail-badge" class="font-label text-label-md text-error uppercase">Critical // Security</span>
+                  <span id="detail-file" class="font-label text-label-md text-outline">src/lib/db.js</span>
+                </div>
+                <h2 id="detail-title" class="font-headline text-headline-md text-on-surface text-balance">
+                  Supabase service key exposed in browser code
+                </h2>
+              </header>
+
+              <!-- Plain-English Breakdown -->
+              <div class="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-outline uppercase">What Went Wrong</span>
+                  <p id="detail-what" class="font-body text-body-md text-on-surface text-pretty">
+                    Your admin database key is prefixed with NEXT_PUBLIC_, which sends it directly to every visitor&#39;s browser.
+                  </p>
+                </div>
+
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-outline uppercase">Why It Matters</span>
+                  <p id="detail-why" class="font-body text-body-md text-on-surface-variant text-pretty">
+                    Anyone who opens browser DevTools can copy this key and read, edit, or delete every row in your database.
+                  </p>
+                </div>
+
+                <!-- Fix Tabs: Copy-Paste AI Prompt vs Exact Code Diff -->
+                <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal" class="flex flex-col gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                    <div role="tablist" aria-label="Fix format" class="inline-flex gap-gutter-lg border-b border-outline-variant">
+                      <button role="tab" id="tab-ai-prompt" aria-selected="true" aria-controls="panel-ai-prompt" tabindex="0" type="button" onclick="switchFixTab(&#39;prompt&#39;)" class="pb-gutter-xs border-b-2 border-primary text-primary font-label uppercase transition-colors duration-state-change">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg">AI Fix Prompt</span>
+                      </button>
+                      <button role="tab" id="tab-code-diff" aria-selected="false" aria-controls="panel-code-diff" tabindex="-1" type="button" onclick="switchFixTab(&#39;diff&#39;)" class="pb-gutter-xs border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label uppercase transition-colors duration-state-change">
+                        <span data-design-text-token="label-lg" class="font-label text-label-lg">Code Diff</span>
+                      </button>
+                    </div>
+
+                    <button type="button" id="copy-fix-btn" onclick="copyCurrentFix()" class="font-label text-label-md text-primary hover:text-on-surface uppercase transition-colors duration-state-change">
+                      Copy Prompt
+                    </button>
+                  </div>
+
+                  <div id="panel-ai-prompt" role="tabpanel" aria-labelledby="tab-ai-prompt" class="p-gutter-md rounded bg-surface-container-lowest border border-outline-variant">
+                    <p id="detail-prompt" class="font-body text-body-sm text-on-surface-variant leading-relaxed">
+                      &#34;In src/lib/db.js, replace NEXT_PUBLIC_SUPABASE_SERVICE_KEY with NEXT_PUBLIC_SUPABASE_ANON_KEY so the admin secret never ships to the browser. Move any admin-only database calls into a server API route.&#34;
+                    </p>
+                  </div>
+
+                  <div id="panel-code-diff" role="tabpanel" aria-labelledby="tab-code-diff" hidden class="p-gutter-md rounded bg-surface-container-lowest border border-outline-variant font-label text-body-sm overflow-x-auto leading-relaxed">
+                    <div id="detail-diff-before" class="text-error">- const key = process.env.NEXT_PUBLIC_SUPABASE_SERVICE_KEY;</div>
+                    <div id="detail-diff-after" class="text-primary">+ const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;</div>
+                  </div>
+                </div>
+
+                <!-- Action Footer -->
+                <div class="pt-gutter-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+                  <a href="../issue-detail/VibelyticsIssueDetail.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary hover:text-on-surface uppercase transition-colors duration-state-change">
+                    <span>Open Full Detail</span>
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                  </a>
+                  <button type="button" id="mark-fixed-btn" onclick="toggleFixed()" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded bg-primary-container text-on-primary-container font-label uppercase tracking-wider transition-colors duration-state-change hover:bg-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary shrink-0">
+                    <span id="mark-fixed-label" data-design-text-token="label-md" class="font-label text-label-md">Mark as Fixed</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Minimal Footer -->
+    <footer class="border-t border-outline-variant bg-surface-container-lowest">
+      <div class="max-w-6xl mx-auto px-gutter-lg md:px-page-margin py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-2 h-2 rounded-sm bg-primary-container"></span>
+          <span class="font-headline text-title-md text-on-surface">vibelytics</span>
+          <span class="font-body text-body-sm text-outline ml-gutter-sm">Plain-English Audits for AI-Built Apps.</span>
+        </div>
+        <span class="font-label text-label-md text-outline uppercase">Report ID // VBL-4092</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const ISSUES = [
+      {
+        id: 0,
+        category: 'security',
+        severity: 'Critical',
+        severityClass: 'text-error',
+        label: 'Security',
+        file: 'src/lib/db.js',
+        title: 'Supabase service key exposed in browser code',
+        what: 'Your admin database key is prefixed with NEXT_PUBLIC_, which sends it directly to every visitor\'s browser.',
+        why: 'Anyone who opens browser DevTools can copy this key and read, edit, or delete every row in your database.',
+        prompt: '"In src/lib/db.js, replace NEXT_PUBLIC_SUPABASE_SERVICE_KEY with NEXT_PUBLIC_SUPABASE_ANON_KEY so the admin secret never ships to the browser. Move any admin-only database calls into a server API route."',
+        diffBefore: '- const key = process.env.NEXT_PUBLIC_SUPABASE_SERVICE_KEY;',
+        diffAfter: '+ const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;',
+        fixed: false
+      },
+      {
+        id: 1,
+        category: 'database',
+        severity: 'Critical',
+        severityClass: 'text-error',
+        label: 'Database',
+        file: 'supabase/migrations/001.sql',
+        title: 'Users table missing Row-Level Security (RLS)',
+        what: 'The "users" table has public read access enabled without an RLS policy checking who is logged in.',
+        why: 'Strangers can query your /rest/v1/users endpoint and download customer emails without signing in.',
+        prompt: '"Enable Row-Level Security on the users table in Supabase and add a policy so authenticated users can only select and update rows where auth.uid() = id."',
+        diffBefore: '- CREATE TABLE users (id uuid, email text);',
+        diffAfter: '+ ALTER TABLE users ENABLE ROW LEVEL SECURITY; CREATE POLICY "own_row" ON users FOR SELECT USING (auth.uid() = id);',
+        fixed: false
+      },
+      {
+        id: 2,
+        category: 'backend',
+        severity: 'Warning',
+        severityClass: 'text-warning',
+        label: 'Backend',
+        file: 'app/api/contact/route.js',
+        title: 'Contact form crashes with 500 on empty email',
+        what: 'Your POST handler reads req.body.email.trim() without checking if email exists first.',
+        why: 'Bots or accidental empty submissions crash your server function and show users a broken error page.',
+        prompt: '"In app/api/contact/route.js, validate that email is a non-empty string before calling .trim(), and return HTTP 400 with a friendly JSON message if missing."',
+        diffBefore: '- const cleanEmail = body.email.trim();',
+        diffAfter: '+ if (!body?.email) return Response.json({ error: "Email required" }, { status: 400 }); const cleanEmail = body.email.trim();',
+        fixed: false
+      },
+      {
+        id: 3,
+        category: 'backend',
+        severity: 'Warning',
+        severityClass: 'text-warning',
+        label: 'Backend',
+        file: 'app/api/generate/route.js',
+        title: 'No rate limit on AI generation endpoint',
+        what: 'Anyone can call /api/generate thousands of times per minute without authentication or throttling.',
+        why: 'A single script could drain your OpenAI or Anthropic API credits overnight.',
+        prompt: '"Add IP-based rate limiting (max 10 requests per minute) and session auth check to app/api/generate/route.js before calling the AI SDK."',
+        diffBefore: '- export async function POST(req) { return callOpenAI(req); }',
+        diffAfter: '+ export async function POST(req) { await enforceRateLimit(req); return callOpenAI(req); }',
+        fixed: false
+      },
+      {
+        id: 4,
+        category: 'frontend',
+        severity: 'Warning',
+        severityClass: 'text-warning',
+        label: 'Frontend',
+        file: 'components/PricingTable.jsx',
+        title: 'Pricing table overflows horizontally on 375px mobile',
+        what: 'A fixed min-w-[680px] class on the comparison table forces mobile visitors to scroll sideways.',
+        why: 'Mobile visitors cannot see the "Get Started" button cleanly without pinching or dragging the page.',
+        prompt: '"In components/PricingTable.jsx, wrap the table in an overflow-x-auto container and stack plan cards vertically on mobile screens."',
+        diffBefore: '- <table className="min-w-[680px] w-full">',
+        diffAfter: '+ <div className="w-full overflow-x-auto"><table className="w-full">',
+        fixed: false
+      },
+      {
+        id: 5,
+        category: 'seo',
+        severity: 'Info',
+        severityClass: 'text-primary',
+        label: 'SEO Rank',
+        file: 'app/layout.jsx',
+        title: 'Missing OpenGraph image & meta description',
+        what: 'Your root layout only sets a page title and leaves out description and social preview tags.',
+        why: 'Google shows generic body text in search results, and links shared on X or Discord look blank.',
+        prompt: '"In app/layout.jsx, add a clear meta description (140-155 chars) and OpenGraph title, description, and image to the metadata export."',
+        diffBefore: '- export const metadata = { title: "ShopVibe" };',
+        diffAfter: '+ export const metadata = { title: "ShopVibe", description: "Curated streetwear drops.", openGraph: { images: ["/og.jpg"] } };',
+        fixed: false
+      }
+    ];
+
+    let activeCategory = 'all';
+    let selectedId = 0;
+    let activeFixTab = 'prompt';
+
+    function renderList() {
+      const container = document.getElementById('issues-list');
+      const filtered = activeCategory === 'all' ? ISSUES : ISSUES.filter(i => i.category === activeCategory);
+      container.innerHTML = '';
+
+      filtered.forEach(issue => {
+        const isSelected = issue.id === selectedId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectIssue(issue.id);
+        btn.className = `w-full text-left p-gutter-lg rounded-md border transition-all duration-state-change ${
+          isSelected
+            ? 'bg-surface-container border-primary'
+            : 'bg-surface-container-low border-outline-variant hover:border-outline hover:bg-surface-container'
+        }`;
+
+        const statusLabel = issue.fixed ? 'Fixed' : issue.severity;
+        const statusColor = issue.fixed ? 'text-primary' : issue.severityClass;
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+            <span class="font-label text-label-sm ${statusColor} uppercase">${statusLabel} // ${issue.label}</span>
+            <span class="font-label text-label-sm text-outline">${issue.file}</span>
+          </div>
+          <div class="font-headline text-title-md text-on-surface ${issue.fixed ? 'line-through opacity-60' : ''}">${issue.title}</div>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function selectIssue(id) {
+      selectedId = id;
+      const issue = ISSUES.find(i => i.id === id);
+      if (!issue) return;
+
+      document.getElementById('detail-badge').textContent = `${issue.fixed ? 'Fixed' : issue.severity} // ${issue.label}`;
+      document.getElementById('detail-badge').className = `font-label text-label-md ${issue.fixed ? 'text-primary' : issue.severityClass} uppercase`;
+      document.getElementById('detail-file').textContent = issue.file;
+      document.getElementById('detail-title').textContent = issue.title;
+      document.getElementById('detail-what').textContent = issue.what;
+      document.getElementById('detail-why').textContent = issue.why;
+      document.getElementById('detail-prompt').textContent = issue.prompt;
+      document.getElementById('detail-diff-before').textContent = issue.diffBefore;
+      document.getElementById('detail-diff-after').textContent = issue.diffAfter;
+      document.getElementById('mark-fixed-label').textContent = issue.fixed ? 'Marked Fixed' : 'Mark as Fixed';
+
+      renderList();
+    }
+
+    function filterCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        const isCurrent = btn.getAttribute('data-cat') === cat;
+        btn.className = `cat-btn text-left p-gutter-md rounded-md transition-colors duration-state-change border ${
+          isCurrent ? 'bg-surface-container border-primary' : 'bg-surface-container-low border-outline-variant hover:border-primary'
+        }`;
+      });
+      const firstMatch = cat === 'all' ? ISSUES[0] : ISSUES.find(i => i.category === cat);
+      if (firstMatch) selectIssue(firstMatch.id);
+    }
+
+    function switchFixTab(tab) {
+      activeFixTab = tab;
+      const promptTab = document.getElementById('tab-ai-prompt');
+      const diffTab = document.getElementById('tab-code-diff');
+      const promptPanel = document.getElementById('panel-ai-prompt');
+      const diffPanel = document.getElementById('panel-code-diff');
+      const copyBtn = document.getElementById('copy-fix-btn');
+
+      if (tab === 'prompt') {
+        promptTab.setAttribute('aria-selected', 'true');
+        promptTab.className = 'pb-gutter-xs border-b-2 border-primary text-primary font-label uppercase transition-colors duration-state-change';
+        diffTab.setAttribute('aria-selected', 'false');
+        diffTab.className = 'pb-gutter-xs border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label uppercase transition-colors duration-state-change';
+        promptPanel.hidden = false;
+        diffPanel.hidden = true;
+        copyBtn.textContent = 'Copy Prompt';
+      } else {
+        diffTab.setAttribute('aria-selected', 'true');
+        diffTab.className = 'pb-gutter-xs border-b-2 border-primary text-primary font-label uppercase transition-colors duration-state-change';
+        promptTab.setAttribute('aria-selected', 'false');
+        promptTab.className = 'pb-gutter-xs border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label uppercase transition-colors duration-state-change';
+        diffPanel.hidden = false;
+        promptPanel.hidden = true;
+        copyBtn.textContent = 'Copy Diff';
+      }
+    }
+
+    function copyCurrentFix() {
+      const issue = ISSUES.find(i => i.id === selectedId);
+      const text = activeFixTab === 'prompt' ? issue.prompt : `${issue.diffBefore}\n${issue.diffAfter}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      const btn = document.getElementById('copy-fix-btn');
+      const prev = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = prev; }, 1400);
+    }
+
+    function toggleFixed() {
+      const issue = ISSUES.find(i => i.id === selectedId);
+      if (!issue) return;
+      issue.fixed = !issue.fixed;
+      const fixedCount = ISSUES.filter(i => i.fixed).length;
+      const score = Math.min(100, 74 + fixedCount * 4 + (fixedCount === 6 ? 2 : 0));
+      document.getElementById('fixed-counter').textContent = `${fixedCount} of 6`;
+      document.getElementById('overall-score').textContent = `${score}/100`;
+      selectIssue(issue.id);
+    }
+
+    function exportReportSummary() {
+      const summary = ISSUES.map(i => `[${i.severity}] ${i.label} (${i.file}): ${i.title}`).join('\n');
+      const text = `Vibelytics Audit Report — shop-vibe.vercel.app\nOverall Score: ${document.getElementById('overall-score').textContent}\n\n${summary}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+      const label = document.getElementById('export-report-label');
+      label.textContent = 'Copied Summary!';
+      setTimeout(() => { label.textContent = 'Export Report'; }, 1600);
+    }
+
+    selectIssue(0);
+  </script>
+
+
+</body></html>
