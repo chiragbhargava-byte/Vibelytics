@@ -1,26 +1,200 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-page: #fafafa;
+  --surface-low: #ffffff;
+  --surface-container: #ebebeb;
+  --ink: #171717;
+  --ink-hover: #383838;
+  --slate: #4d4d4d;
+  --muted: #8f8f8f;
+  --outline: rgba(0, 0, 0, 0.08);
+  --on-primary: #ffffff;
+  --secondary: #0068d6;
+
+  /* Compatibility aliases for existing semantic classes */
+  --ground: var(--bg-page);
+  --surface: var(--surface-low);
+  --line: rgba(0, 0, 0, 0.08);
+  --accent: var(--ink);
+  --on-accent: var(--on-primary);
+  --field: var(--surface-container);
+  --on-field: var(--ink);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-ground: var(--bg-page);
+  --color-surface: var(--surface-low);
+  --color-surface-container: var(--surface-container);
+  --color-line: var(--outline);
+  --color-ink: var(--ink);
+  --color-slate: var(--slate);
+  --color-muted: var(--muted);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--ink);
+  --color-on-accent: var(--on-primary);
+  --color-field: var(--surface-container);
+  --color-on-field: var(--ink);
   --font-sans: var(--font-geist-sans);
+  --font-display: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* DESIGN.md typography classes */
+.type-headline {
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: clamp(44px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.06em;
+  font-weight: 400;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+@media (max-width: 600px) {
+  .type-headline {
+    font-size: 42px;
+    line-height: 1.12;
+  }
+}
+
+.type-section-heading {
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -0.06em;
+  font-weight: 450;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.type-lead {
+  font-family: var(--font-geist-sans), sans-serif;
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.33;
+  letter-spacing: -0.04em;
+  font-weight: 450;
+}
+
+.type-body {
+  font-size: 16px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.type-small {
+  font-size: 14px;
+  line-height: 1.43;
+}
+
+/* DESIGN.md elevation recipes */
+.vercel-card {
+  background-color: var(--surface-low);
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 2px 0 rgba(0, 0, 0, 0.04),
+    0 0 0 1px rgb(250, 250, 250);
+}
+
+.vercel-ring {
+  box-shadow: 0 0 0 1px rgb(235, 235, 235);
+}
+
+/* Keyboard focus ring */
+.vibe-focus:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+/* Primary button */
+.vibe-btn-primary {
+  background-color: var(--ink);
+  color: var(--on-primary);
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vibe-btn-primary:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vibe-btn-primary:hover {
+    background-color: var(--ink-hover);
+    border-color: var(--ink-hover);
+  }
+}
+
+.vibe-btn-on-field {
+  background-color: var(--ink);
+  color: var(--on-primary);
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  transition: transform 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.vibe-btn-on-field:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vibe-btn-on-field:hover {
+    background-color: var(--ink-hover);
+  }
+}
+
+@keyframes vibe-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vibe-enter {
+  animation: vibe-enter 200ms cubic-bezier(0, 0, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vibe-enter {
+    animation: vibe-fade 150ms cubic-bezier(0, 0, 0.2, 1) both;
+  }
+  @keyframes vibe-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .vibe-btn-primary:active,
+  .vibe-btn-on-field:active {
+    transform: none;
+  }
 }
