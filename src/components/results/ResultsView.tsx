@@ -188,18 +188,20 @@ export function ResultsView({
     .filter(Boolean)
     .join(", ");
 
+  const isLive = source === "api";
+
   return (
     <AppShell
-      title="Demo Analysis Report"
+      title={isLive ? "Analysis Report" : "Demo Analysis Report"}
       subtitle={
         scanId
-          ? `Sample findings for demo scan ${scanId}`
-          : "Sample findings across UI, Backend, Database, and Security"
+          ? `${isLive ? "Findings for scan" : "Sample findings for demo scan"} ${scanId}`
+          : `${isLive ? "Findings" : "Sample findings"} across UI, Backend, Database, and Security`
       }
       actions={
         <div className="flex items-center gap-2">
           <Badge variant="default" className="hidden sm:inline-flex">
-            Demo Data
+            {isLive ? "Live Audit" : "Demo Data"}
           </Badge>
           <Button
             size="sm"
@@ -221,7 +223,7 @@ export function ResultsView({
           <Link href="/scan">
             <Button size="sm" variant="outline">
               <Activity className="h-3.5 w-3.5" />
-              Demo Scan
+              {isLive ? "New Scan" : "Demo Scan"}
             </Button>
           </Link>
         </div>

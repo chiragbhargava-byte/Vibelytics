@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vibelytics
 
-## Getting Started
+Website and codebase auditor for AI-assisted web applications.
 
-First, run the development server:
+## Local Development (Frontend + Live FastAPI Backend)
+
+### 1. Start the FastAPI backend
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd backend
+python -m venv .venv
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+# macOS/Linux:
+# source .venv/bin/activate
+
+pip install -r requirements.txt
+uvicorn app.main:app --reload --port 8000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Verify the backend health check at `http://localhost:8000/api/v1/health`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 2. Start the Next.js frontend
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+In the repository root (`d:\vibelytics`), create `.env.local` (or copy `.env.example`):
 
-## Learn More
+```env
+NEXT_PUBLIC_API_BASE_URL=http://localhost:8000
+```
 
-To learn more about Next.js, take a look at the following resources:
+Then run:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Open `http://localhost:3000`. When `NEXT_PUBLIC_API_BASE_URL` is set, submitting a GitHub repository and live URL queues a real HTTP & public GitHub metadata audit on FastAPI and streams progress over SSE (`/api/v1/scans/{scan_id}/stream`). When `NEXT_PUBLIC_API_BASE_URL` is unset, the frontend runs in demo mode with clearly labeled sample data.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Production Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Deploy FastAPI Backend** (`backend/Dockerfile` or `render.yaml` on Render / Railway / Cloud Run):
+   - Health check path: `/api/v1/health`
+   - Environment variables:
+     - `VIBELYTICS_CORS_ORIGINS=["https://your-domain.vercel.app"]`
+     - `VIBELYTICS_CORS_ORIGIN_REGEX=https://.*\.vercel\.app`
+2. **Deploy Next.js Frontend (Vercel)**:
+   - Set environment variable `NEXT_PUBLIC_API_BASE_URL=https://<your-backend-host>` in Vercel Project Settings.
+   - Redeploy (`vercel --prod` or push to `master`).

@@ -32,8 +32,13 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import {
+  getScanDetail,
+  getScanStreamUrl,
+  isBackendConfigured,
+} from "@/lib/api/client";
 import { validateGitHubRepo, validateWebsiteUrl } from "@/lib/validation";
-import type { AnalysisEngineId } from "@/types/audit";
+import type { AnalysisEngineId, ScanRecord } from "@/types/audit";
 
 interface EngineTimelineConfig {
   id: AnalysisEngineId;
@@ -109,15 +114,18 @@ const ENGINE_TIMELINES: EngineTimelineConfig[] = [
 ];
 
 interface ScanProgressViewProps {
+  scanId?: string;
   repoUrl?: string;
   websiteUrl?: string;
 }
 
 export function ScanProgressView({
+  scanId,
   repoUrl,
   websiteUrl,
 }: ScanProgressViewProps) {
   const router = useRouter();
+  const isLiveMode = isBackendConfigured() && Boolean(scanId);
 
   const resolvedTarget = React.useMemo(() => {
     const rawRepo = repoUrl?.trim();
@@ -159,32 +167,159 @@ export function ScanProgressView({
     };
   }, [repoUrl, websiteUrl]);
 
+  // Demo mode timer state
   const [tick, setTick] = React.useState(0);
-  const [isRunning, setIsRunning] = React.useState(!resolvedTarget.error);
+  const [isRunning, setIsRunning] = React.useState(!isLiveMode && !resolvedTarget.error);
   const [simulatedError, setSimulatedError] = React.useState<string | null>(
     resolvedTarget.error
   );
   const [autoRedirectCancelled, setAutoRedirectCancelled] =
     React.useState(false);
 
-  const isCompleted = tick >= 100 && !simulatedError;
+  // Live API mode state
+  const [liveScan, setLiveScan] = React.useState<ScanRecord | null>(null);
+  const [liveError, setLiveError] = React.useState<string | null>(null);
 
-  const resultsHref = React.useMemo(() => {
-    const params = new URLSearchParams({
-      scanId: "scan-94a2",
-      repo: resolvedTarget.repo,
-      url: resolvedTarget.url,
-    });
-    return `/results?${params.toString()}`;
-  }, [resolvedTarget.repo, resolvedTarget.url]);
+  const fetchLiveSnapshot = React.useCallback(async () => {
+    if (!scanId) return;
+    try {
+      const detail = await getScanDetail(scanId);
+      if (detail.source === "api" && detail.scan) {
+        setLiveScan(detail.scan);
+        setLiveError(null);
+      } else {
+        setLiveError("Unable to load live scan from FastAPI backend.");
+      }
+    } catch (err) {
+      setLiveError(
+        err instanceof Error ? err.message : "Failed to fetch scan status."
+      );
+    }
+  }, [scanId]);
 
+  // Subscribe to FastAPI SSE stream in live mode
   React.useEffect(() => {
-    if (!isRunning || isCompleted || simulatedError) return;
+    if (!isLiveMode || !scanId) return;
+    let cancelled = false;
+
+    async function loadInitial() {
+      if (!scanId) return;
+      try {
+        const detail = await getScanDetail(scanId);
+        if (cancelled) return;
+        if (detail.source === "api" && detail.scan) {
+          setLiveScan(detail.scan);
+          setLiveError(null);
+        } else {
+          setLiveError("Unable to load live scan from FastAPI backend.");
+        }
+      } catch (err) {
+        if (cancelled) return;
+        setLiveError(
+          err instanceof Error ? err.message : "Failed to fetch scan status."
+        );
+      }
+    }
+
+    void loadInitial();
+
+    const streamUrl = getScanStreamUrl(scanId);
+    if (!streamUrl) {
+      return () => {
+        cancelled = true;
+      };
+    }
+
+    const es = new EventSource(streamUrl);
+    es.onmessage = (event) => {
+      try {
+        const payload = JSON.parse(event.data) as {
+          type?: string;
+          scan?: ScanRecord;
+          engineId?: AnalysisEngineId;
+          status?: "idle" | "running" | "completed" | "failed";
+          progress?: number;
+        };
+
+        if (payload.type === "snapshot" && payload.scan) {
+          setLiveScan(payload.scan);
+          return;
+        }
+
+        if (payload.type === "engine_progress" && payload.engineId) {
+          setLiveScan((prev) => {
+            if (!prev) return prev;
+            return {
+              ...prev,
+              status: "running",
+              engines: prev.engines.map((eng) =>
+                eng.id === payload.engineId
+                  ? {
+                      ...eng,
+                      status: payload.status ?? eng.status,
+                      progress: payload.progress ?? eng.progress,
+                    }
+                  : eng
+              ),
+            };
+          });
+          return;
+        }
+
+        if (
+          payload.type === "scan_completed" ||
+          payload.type === "scan_failed"
+        ) {
+          void loadInitial();
+          es.close();
+        }
+      } catch {
+        // Ignore malformed keep-alive or parse errors
+      }
+    };
+
+    es.onerror = () => {
+      es.close();
+      void loadInitial();
+    };
+
+    return () => {
+      cancelled = true;
+      es.close();
+    };
+  }, [isLiveMode, scanId]);
+
+  // Demo timer
+  React.useEffect(() => {
+    if (isLiveMode || !isRunning || tick >= 100 || simulatedError) return;
     const timer = window.setInterval(() => {
       setTick((prev) => Math.min(100, prev + 2));
     }, 120);
     return () => window.clearInterval(timer);
-  }, [isRunning, isCompleted, simulatedError]);
+  }, [isLiveMode, isRunning, tick, simulatedError]);
+
+  const activeError = isLiveMode ? liveError : simulatedError;
+  const isCompleted = isLiveMode
+    ? liveScan?.status === "completed"
+    : tick >= 100 && !simulatedError;
+
+  const overallPercent = isLiveMode
+    ? liveScan?.engines.length
+      ? Math.round(
+          liveScan.engines.reduce((sum, e) => sum + e.progress, 0) /
+            liveScan.engines.length
+        )
+      : 0
+    : tick;
+
+  const resultsHref = React.useMemo(() => {
+    const params = new URLSearchParams({
+      scanId: isLiveMode && scanId ? scanId : "scan-94a2",
+      repo: liveScan?.repoUrl ?? resolvedTarget.repo,
+      url: liveScan?.websiteUrl ?? resolvedTarget.url,
+    });
+    return `/results?${params.toString()}`;
+  }, [isLiveMode, scanId, liveScan, resolvedTarget.repo, resolvedTarget.url]);
 
   React.useEffect(() => {
     if (!isCompleted || autoRedirectCancelled) return;
@@ -216,22 +351,26 @@ export function ScanProgressView({
     router.replace("/scan");
   }
 
-  const completedEngines = ENGINE_TIMELINES.filter(
-    (engine) => tick >= engine.finishAt
-  ).length;
+  const completedEngines = isLiveMode
+    ? (liveScan?.engines.filter((e) => e.status === "completed").length ?? 0)
+    : ENGINE_TIMELINES.filter((engine) => tick >= engine.finishAt).length;
 
   return (
     <AppShell
-      title="Demo Scan Progress"
-      subtitle="Simulated 4-engine pipeline (UI, Backend, Database, Security)"
+      title={isLiveMode ? "Live Scan Progress" : "Demo Scan Progress"}
+      subtitle={
+        isLiveMode
+          ? "Real-time 4-engine pipeline via FastAPI SSE"
+          : "Simulated 4-engine pipeline (UI, Backend, Database, Security)"
+      }
       actions={
         <div className="flex items-center gap-2">
           <Badge variant="default" className="hidden sm:inline-flex">
-            Demo Simulation
+            {isLiveMode ? "Live Audit" : "Demo Simulation"}
           </Badge>
           <Link href={resultsHref}>
             <Button size="sm" variant={isCompleted ? "default" : "outline"}>
-              View Demo Report
+              {isLiveMode ? "View Report" : "View Demo Report"}
               <ArrowRight className="h-3.5 w-3.5" />
             </Button>
           </Link>
@@ -239,9 +378,9 @@ export function ScanProgressView({
       }
     >
       <div className="mx-auto max-w-6xl space-y-5">
-        <DemoModeBanner source="demo" />
+        <DemoModeBanner source={isLiveMode ? "api" : "demo"} />
 
-        {simulatedError && (
+        {activeError && (
           <div
             role="alert"
             className="flex flex-col justify-between gap-3 rounded-[6px] border border-[#b42318]/30 bg-[#fef3f2] p-4 sm:flex-row sm:items-center"
@@ -250,17 +389,17 @@ export function ScanProgressView({
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#b42318]" />
               <div className="space-y-0.5">
                 <p className="text-[13px] font-medium text-[#912018]">
-                  Demo Scan Target Error
+                  {isLiveMode ? "Live Scan Error" : "Demo Scan Target Error"}
                 </p>
-                <p className="text-[13px] text-[#7a271a]">{simulatedError}</p>
+                <p className="text-[13px] text-[#7a271a]">{activeError}</p>
               </div>
             </div>
             <Button
               size="sm"
               variant="outline"
-              onClick={handleResetToDefault}
+              onClick={isLiveMode ? () => void fetchLiveSnapshot() : handleResetToDefault}
             >
-              Reset to Demo Target
+              {isLiveMode ? "Retry Status" : "Reset to Demo Target"}
             </Button>
           </div>
         )}
@@ -270,17 +409,21 @@ export function ScanProgressView({
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
                 <CardTitle>
-                  {simulatedError
-                    ? "Demo Simulation Halted"
+                  {activeError
+                    ? "Audit Halted"
                     : isCompleted
-                      ? "Demo Audit Complete"
-                      : isRunning
-                        ? "Running Demo Simulation"
-                        : "Demo Simulation Paused"}
+                      ? isLiveMode
+                        ? "Live Audit Complete"
+                        : "Demo Audit Complete"
+                      : isLiveMode
+                        ? "Running Live Audit..."
+                        : isRunning
+                          ? "Running Demo Simulation"
+                          : "Demo Simulation Paused"}
                 </CardTitle>
                 <Badge
                   variant={
-                    simulatedError
+                    activeError
                       ? "destructive"
                       : isCompleted
                         ? "success"
@@ -289,101 +432,122 @@ export function ScanProgressView({
                 >
                   {completedEngines}/4 Engines
                 </Badge>
-                {resolvedTarget.isCustom && !simulatedError && (
+                {resolvedTarget.isCustom && !activeError && (
                   <Badge variant="default">Submitted Target</Badge>
                 )}
               </div>
               <CardDescription className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[12px] text-[#4D4D4D]">
                 <span className="inline-flex items-center gap-1.5">
                   <GitBranch className="h-3 w-3 text-[#4D4D4D]" />
-                  {resolvedTarget.repo.replace(/^https?:\/\//, "")}
+                  {(liveScan?.repoUrl ?? resolvedTarget.repo).replace(
+                    /^https?:\/\//,
+                    ""
+                  )}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Globe className="h-3 w-3 text-[#4D4D4D]" />
-                  {resolvedTarget.url.replace(/^https?:\/\//, "")}
+                  {(liveScan?.websiteUrl ?? resolvedTarget.url).replace(
+                    /^https?:\/\//,
+                    ""
+                  )}
                 </span>
               </CardDescription>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              {!isCompleted && !simulatedError && (
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setIsRunning((prev) => !prev)}
-                >
-                  {isRunning ? (
-                    <>
-                      <Pause className="h-3.5 w-3.5" />
-                      Pause
-                    </>
-                  ) : (
-                    <>
-                      <Play className="h-3.5 w-3.5" />
-                      Resume
-                    </>
-                  )}
+            {!isLiveMode && (
+              <div className="flex flex-wrap items-center gap-2">
+                {!isCompleted && !simulatedError && (
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    onClick={() => setIsRunning((prev) => !prev)}
+                  >
+                    {isRunning ? (
+                      <>
+                        <Pause className="h-3.5 w-3.5" />
+                        Pause
+                      </>
+                    ) : (
+                      <>
+                        <Play className="h-3.5 w-3.5" />
+                        Resume
+                      </>
+                    )}
+                  </Button>
+                )}
+                {!isCompleted && !simulatedError && (
+                  <Button size="sm" variant="outline" onClick={handleSkipToEnd}>
+                    <FastForward className="h-3.5 w-3.5" />
+                    Complete
+                  </Button>
+                )}
+                <Button size="sm" variant="ghost" onClick={handleRestart}>
+                  <RotateCcw className="h-3.5 w-3.5" />
+                  Replay
                 </Button>
-              )}
-              {!isCompleted && !simulatedError && (
-                <Button size="sm" variant="outline" onClick={handleSkipToEnd}>
-                  <FastForward className="h-3.5 w-3.5" />
-                  Complete
-                </Button>
-              )}
-              <Button size="sm" variant="ghost" onClick={handleRestart}>
-                <RotateCcw className="h-3.5 w-3.5" />
-                Replay
-              </Button>
-            </div>
+              </div>
+            )}
           </CardHeader>
 
           <CardContent className="space-y-2 pt-4">
             <div className="flex items-center justify-between text-[13px]">
               <span className="text-[#4D4D4D]">
-                {simulatedError
+                {activeError
                   ? "Pipeline stopped"
                   : isCompleted
-                    ? "Simulation finished"
-                    : isRunning
-                      ? "Simulating analysis..."
-                      : "Paused"}
+                    ? "Audit finished"
+                    : isLiveMode
+                      ? "Streaming progress from FastAPI..."
+                      : isRunning
+                        ? "Simulating analysis..."
+                        : "Paused"}
               </span>
               <span className="font-mono text-[#171717] tabular-nums">
-                {tick}%
+                {overallPercent}%
               </span>
             </div>
-            <Progress value={tick} />
+            <Progress value={overallPercent} />
           </CardContent>
         </Card>
 
         <div className="grid gap-5 md:grid-cols-2">
           {ENGINE_TIMELINES.map((engine) => {
             const Icon = engine.icon;
+            const liveEngine = liveScan?.engines.find((e) => e.id === engine.id);
+
             const span = engine.finishAt - engine.startAt;
-            const rawProgress =
-              tick <= engine.startAt
+            const rawProgress = isLiveMode
+              ? (liveEngine?.progress ?? 0)
+              : tick <= engine.startAt
                 ? 0
                 : tick >= engine.finishAt
                   ? 100
                   : Math.round(((tick - engine.startAt) / span) * 100);
 
             const status: "queued" | "running" | "paused" | "completed" =
-              rawProgress >= 100
-                ? "completed"
-                : rawProgress === 0
-                  ? "queued"
-                  : isRunning && !simulatedError
+              isLiveMode
+                ? liveEngine?.status === "completed"
+                  ? "completed"
+                  : liveEngine?.status === "running"
                     ? "running"
-                    : "paused";
+                    : "queued"
+                : rawProgress >= 100
+                  ? "completed"
+                  : rawProgress === 0
+                    ? "queued"
+                    : isRunning && !simulatedError
+                      ? "running"
+                      : "paused";
+
+            const findingsCount = isLiveMode
+              ? (liveEngine?.issuesCount ?? 0)
+              : engine.findingsCount;
 
             return (
               <Card
                 key={engine.id}
                 className={
-                  status === "running"
-                    ? "ring-1 ring-[#0068D6]/40"
-                    : ""
+                  status === "running" ? "ring-1 ring-[#0068D6]/40" : ""
                 }
               >
                 <CardHeader className="border-b border-[#00000014] pb-3.5">
@@ -430,9 +594,11 @@ export function ScanProgressView({
                     <div className="flex items-center justify-between text-[13px] tabular-nums">
                       <span className="text-[#4D4D4D]">
                         {status === "completed"
-                          ? `${engine.findingsCount} demo findings`
+                          ? `${findingsCount} ${isLiveMode ? "findings" : "demo findings"}`
                           : status === "running"
-                            ? "Simulating checks..."
+                            ? isLiveMode
+                              ? "Checking target..."
+                              : "Simulating checks..."
                             : status === "paused"
                               ? "Paused"
                               : "Waiting"}
@@ -505,12 +671,14 @@ export function ScanProgressView({
           >
             <div className="space-y-1">
               <p className="text-[15px] font-medium text-[#171717]">
-                Demo scan simulation complete
+                {isLiveMode
+                  ? "Live audit complete"
+                  : "Demo scan simulation complete"}
               </p>
               <p className="text-[14px] text-[#4D4D4D]">
                 {autoRedirectCancelled
-                  ? "Auto-redirect cancelled. Open the demo report whenever you're ready."
-                  : "Opening the demo analysis report with sample findings..."}
+                  ? "Auto-redirect cancelled. Open the report whenever you're ready."
+                  : "Opening the analysis report..."}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -525,7 +693,7 @@ export function ScanProgressView({
               )}
               <Link href={resultsHref}>
                 <Button size="sm">
-                  View Demo Report
+                  {isLiveMode ? "View Report" : "View Demo Report"}
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Button>
               </Link>

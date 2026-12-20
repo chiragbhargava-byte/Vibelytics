@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: vibelytics-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: VIBELYTICS_CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app

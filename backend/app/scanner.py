@@ -89,6 +89,7 @@ async def run_live_audit(store: ScanStore, scan_id: str) -> None:
     async with httpx.AsyncClient(
         timeout=settings.http_timeout_seconds,
         follow_redirects=True,
+        headers={"User-Agent": "Vibelytics-Auditor/1.0"},
     ) as client:
         # 1. UI & Accessibility (HTML metadata check)
         await _set_engine_state(store, scan_id, "ui", "running", 25)
@@ -111,6 +112,36 @@ async def run_live_audit(store: ScanStore, scan_id: str) -> None:
                         suggested_fix="Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" /> to your root document.",
                         evidence=FindingEvidence(url=str(response.url), requestMethod="GET"),
                         confidence=95,
+                    ),
+                )
+            if "<title" not in html:
+                store.add_finding(
+                    scan_id,
+                    _make_finding(
+                        scan_id=scan_id,
+                        engine="ui",
+                        severity="low",
+                        title="Missing <title> tag in HTML response",
+                        summary="The initial HTML response does not contain a <title> element.",
+                        impact="Search engines and browser tabs cannot display a page title.",
+                        suggested_fix="Export a metadata title in your root Next.js layout or page.",
+                        evidence=FindingEvidence(url=str(response.url), requestMethod="GET"),
+                        confidence=95,
+                    ),
+                )
+            if "name=\"description\"" not in html and "name='description'" not in html:
+                store.add_finding(
+                    scan_id,
+                    _make_finding(
+                        scan_id=scan_id,
+                        engine="ui",
+                        severity="low",
+                        title="Missing meta description tag",
+                        summary="The initial HTML response omits <meta name=\"description\">.",
+                        impact="Search results and link previews fall back to arbitrary page text.",
+                        suggested_fix="Add metadata.description in src/app/layout.tsx.",
+                        evidence=FindingEvidence(url=str(response.url), requestMethod="GET"),
+                        confidence=92,
                     ),
                 )
         except httpx.HTTPError as exc:
