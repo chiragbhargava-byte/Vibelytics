@@ -1,6 +1,0 @@
-{
-  "name": "Vibelytics",
-  "description": "Full-stack audit and plain-English AI fix generator for AI-built web apps. Paste a live URL or GitHub repository to test Frontend, Backend, Database, Security, and SEO.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
