@@ -165,9 +165,9 @@ export default function AuditResultsView() {
       />
 
       <main className="flex-1 py-10 md:py-14">
-        <div className="max-w-6xl mx-auto px-gutter-lg md:px-page-margin flex flex-col gap-gutter-xl">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 sm:px-6 lg:px-8">
           {/* Overall Summary Header */}
-          <section className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-outline-variant">
+          <section className="flex flex-col gap-6 rounded-2xl border border-outline-variant bg-surface-container-low p-6 md:flex-row md:items-end md:justify-between md:p-8">
             <div className="flex flex-col gap-gutter-xs">
               <span className="font-label text-label-md text-primary uppercase">
                 Audit Report // Full Stack
@@ -199,7 +199,7 @@ export default function AuditResultsView() {
           {/* 5-Pillar Category Filter Strip */}
           <section
             aria-label="Filter by audit category"
-            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-sm"
+            className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6"
           >
             {categoryCards.map((card) => {
               const isCurrent = activeCategory === card.key;
@@ -232,9 +232,9 @@ export default function AuditResultsView() {
           </section>
 
           {/* 2-Column Split: Issue List + Plain-English AI Fix */}
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <section className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
             {/* Left Column: Issues List */}
-            <div className="lg:col-span-5 flex flex-col gap-gutter-sm">
+            <div className="flex flex-col gap-3 lg:col-span-5">
               {filteredIssues.length === 0 ? (
                 <div className="p-gutter-lg rounded-md bg-surface-container-low border border-outline-variant flex flex-col items-start gap-gutter-md">
                   <span className="font-label text-label-md text-primary uppercase">
@@ -295,9 +295,9 @@ export default function AuditResultsView() {
             </div>
 
             {/* Right Column: Detailed Explanation & AI Fix */}
-            <div className="lg:col-span-7 lg:sticky lg:top-24">
+            <div className="min-w-0 lg:sticky lg:top-24 lg:col-span-7">
               {selectedIssue ? (
-                <article className="rounded-lg bg-surface-container-low border border-outline-variant overflow-hidden">
+                <article className="overflow-hidden rounded-2xl border border-outline-variant bg-surface-container-low shadow-sm">
                   {/* Issue Header */}
                   <header className="p-gutter-lg md:p-gutter-xl border-b border-outline-variant flex flex-col gap-gutter-sm">
                     <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
@@ -324,7 +324,7 @@ export default function AuditResultsView() {
                   </header>
 
                   {/* Plain-English Breakdown */}
-                  <div className="p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+                  <div className="flex flex-col gap-6 p-6 md:p-8">
                     <div className="flex flex-col gap-gutter-xs">
                       <span className="font-label text-label-md text-outline uppercase">
                         What Went Wrong
